@@ -52,7 +52,7 @@
     "@types/minimatch": "^5.1.2",
     "@types/node": "^25.2.3",
     "tsup": "^8.5.1",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vitest": "^4.0.18"
   }
 }
