@@ -1,0 +1,62 @@
+# Abhaengigkeiten pruefen (DC-2472, 14.12.2026): woechentlich montags 06:00,
+# Minor/Patch gebuendelt in einem PR je Oekosystem, Majors einzeln (DC-394-Muster),
+# Sicherheits-Updates gebuendelt.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 5
+    groups:
+      klein:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      sicherheit:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: "build(deps)"
+    labels: ["dependencies"]
+
+  - package-ecosystem: "npm"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 3
+    groups:
+      klein:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      sicherheit:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: "build(deps)"
+    labels: ["dependencies"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 3
+    groups:
+      klein:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      sicherheit:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps)"
+    labels: ["dependencies"]
+
